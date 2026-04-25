@@ -6,3 +6,8 @@ sky:
     database: sky_take_out
     username: root
     password: root
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: LTAI5t96ngdezSokRwNzRphW
+    access-key-secret: Cuf0su7PwA8YAiyoyVkuFDestabckV
+    bucket-name: qi7
