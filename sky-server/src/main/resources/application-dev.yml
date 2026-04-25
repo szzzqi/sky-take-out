@@ -11,3 +11,9 @@ sky:
     access-key-id: LTAI5t96ngdezSokRwNzRphW
     access-key-secret: Cuf0su7PwA8YAiyoyVkuFDestabckV
     bucket-name: qi7
+
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
