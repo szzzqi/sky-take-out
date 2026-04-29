@@ -10,6 +10,9 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import com.sky.entity.Dish;
 
+import java.util.List;
+import java.util.Map;
+
 
 @Mapper
 public interface DishMapper {
@@ -62,5 +65,5 @@ public interface DishMapper {
     void update(Dish dish);
 
 
-
+    List<Dish> list(Dish dish);
 }

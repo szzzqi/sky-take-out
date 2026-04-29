@@ -71,7 +71,9 @@ public class DishController {
     @ApiOperation("菜品批量删除")
     public Result delete(@RequestParam List<Long> ids) {
         log.info("菜品批量删除：{}", ids);
-        dishService.deleteBatch(ids);//后绪步骤实现
+        dishService.deleteBatch(ids);
+        //将所有的菜品缓存数据删除，即所有以dish开头的key
+        cleanCache("dish_*");
         return Result.success();
     }
 
@@ -118,6 +120,8 @@ public class DishController {
     public Result update(@RequestBody DishDTO dishDTO) {
         log.info("修改菜品：{}", dishDTO);
         dishService.updateWithFlavor(dishDTO);
+        cleanCache("dish_*");
+
         return Result.success();
     }
     /**
@@ -128,5 +132,8 @@ public class DishController {
         Set keys = redisTemplate.keys(pattern);
         redisTemplate.delete(keys);
     }
+
+
+
 
 }
